@@ -42,7 +42,12 @@ header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify
 header p { font-weight: 700; display: flex; align-items: center; gap: 10px; }
 header img { width: 22px; height: 22px; }
 nav { display: flex; gap: clamp(16px, 2vw, 32px); }
+nav { align-items: center; }
 nav a { padding: 10px 0; }
+nav .gh { display: inline-flex; align-items: center; gap: 9px; background: var(--text); color: var(--ground); font-weight: 700; text-decoration: none; padding: 10px 16px; }
+nav .gh:hover { background: var(--accent); }
+.gh i { font-style: normal; }
+.gh svg { fill: currentColor; }
 
 /* The face floats on the page's own ground, so the clip has no visible edge */
 .hero { position: relative; height: calc(100svh - 168px); min-height: 520px; max-height: 1000px; }
@@ -63,7 +68,8 @@ main > section { padding: 0 var(--edge); }
 .build p { margin-top: 6px; }
 p, small { text-wrap: pretty; }
 .build .fact { font-weight: 700; color: var(--accent); }
-.build small, figcaption small { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 1.45; }
+.build small { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 1.45; }
+.build .soon { margin-top: 10px; color: var(--soft); }
 .build a { display: inline-block; margin-top: 10px; }
 
 .more ul { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--line); }
@@ -74,11 +80,6 @@ p, small { text-wrap: pretty; }
 .more li a:hover b { text-decoration-thickness: 2px; }
 .more li span { color: var(--soft); }
 
-.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--gap); padding-top: clamp(72px, 9vw, 140px) !important; align-items: start; }
-.how .t { max-width: 24em; font-size: clamp(18px, 1.5vw, 21px); }
-.how p { margin-top: 16px; }
-figure img { background: var(--line); }
-figcaption { padding-top: 14px; max-width: 34em; }
 
 .hello { padding-top: clamp(80px, 10vw, 160px) !important; padding-bottom: clamp(56px, 7vw, 104px) !important; }
 .hello h2 { font-size: clamp(42px, 6.6vw, 104px); line-height: 1.02; letter-spacing: -.03em; }
@@ -103,13 +104,16 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
   .hero .words, .hero .note { position: static; padding: 0 var(--edge); max-width: 660px; margin: 0 auto; }
   .hero .note { margin-top: 16px; }
   h1 { font-size: clamp(33px, 8.8vw, 52px); }
-  .row, .how { display: block; margin-bottom: 0; }
+  .row { display: block; margin-bottom: 0; }
   .build { margin-bottom: 52px; }
   .build video, .build img { aspect-ratio: var(--phone, var(--r)); margin: 0 calc(var(--edge) * -1); width: calc(100% + var(--edge) * 2); max-width: none; }
   .more li a { display: block; }
   .more li span { display: block; }
-  .how figure { margin-top: 44px; }
   nav a:not(:last-child) { display: none; }
+}
+@media (max-width: 480px) {
+  .gh i { display: none; }
+  nav .gh { padding: 8px 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -118,7 +122,7 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
 <a class="skip" href="#work">Skip to the builds</a>
 <header>
   <p><img src="media/icon.svg" width="22" height="22" alt="">Samuel Alexander</p>
-  <nav aria-label="Page"><a href="#work">Builds</a><a href="#how">How I build</a><a href="#hello">Say hello</a></nav>
+  <nav aria-label="Page"><a href="#work">Builds</a><a href="#hello">Say hello</a><a class="gh" href="https://github.com/SamuelAlexander"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span><i>My </i>GitHub</span></a></nav>
 </header>
 <main>
 <div class="hero">
@@ -138,7 +142,7 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
   </div>
   <div class="words">
     <h1>I build robots, cameras and gadgets with AI inside.</h1>
-    <p class="role">I’m an embedded and edge-AI engineer in Indonesia, open to new work. <a href="#hello">Say&nbsp;hello</a></p>
+    <p class="role">I’m an embedded and edge-AI engineer, open to new work. <a href="#hello">Say&nbsp;hello</a></p>
   </div>
   <div class="note">
     <p>This is my face in six layers, from nine AI models that run together on a small Qualcomm board. I&nbsp;draw the 3D view from their results. <a href="https://github.com/SamuelAlexander/dragonwing-exploded-face">Exploded&nbsp;View</a></p>
@@ -191,16 +195,37 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
       <div class="t"><h3>It shows you the part you forgot</h3>
         <p>I built an app that learns an assembly step when you film it once. If the next person skips the part, a see-through copy rises from the tray and settles where it belongs.</p>
         <p class="fact">Learns the step from a 5 second clip</p>
-        <small>The workbench video is AI-generated. The app draws the see-through gear and decides when to show it.</small>
         <a href="https://github.com/SamuelAlexander/dragonwing-tap-the-gap">Tap the Gap, the guide</a></div>
     </article>
     <article class="build" style="--r: 1.7751">
       <video muted loop playsinline controls preload="none" poster="media/forklift.webp" src="media/forklift.mp4" aria-label="From the driver’s seat of a forklift only racks are visible. A red figure shows through the rack, then the view lifts to show the worker and a red floor"></video>
       <div class="t"><h3>It sees the worker behind the rack</h3>
         <p>I built an app that joins four warehouse camera views into a live 3D floor. The floor turns red before a forklift and a worker meet, while the rack still hides them from each other.</p>
-        <p class="fact">2.5 seconds of warning at this corner</p>
-        <small>I drew this corner in 3D and simulated the detections. The tracking, prediction and warning come from the app. The guide also tests the detector on footage of a real warehouse.</small>
+        <p class="fact">2.5 seconds of warning at this simulated corner</p>
         <a href="https://github.com/SamuelAlexander/dragonwing-near-miss-twin">Near-Miss Twin, the guide</a></div>
+    </article>
+  </div>
+  <div class="row">
+    <article class="build" style="--r: 1.3333">
+      <video muted loop playsinline controls preload="none" poster="media/zone.webp" src="media/zone.mp4" aria-label="A nurse with a green box walks through a hospital door and over a line on the floor. A man who is not on the list follows, and the line turns red"></video>
+      <div class="t"><h3>A line that knows who may cross it</h3>
+        <p>I built an app that checks each face at the door and remembers the answer while the person walks on. The line turns red when somebody who isn’t on the list steps over it.</p>
+        <p class="fact">Decides 42.7 times a second on the board</p>
+        <p class="soon">Guide coming soon</p></div>
+    </article>
+    <article class="build" style="--r: 1.3333">
+      <video muted loop playsinline controls preload="none" poster="media/driver.webp" src="media/driver.mp4" aria-label="A driver’s eyes close and the box round her face turns red: Microsleep. Another driver looks down at his phone and gets the alert Eyes on the road"></video>
+      <div class="t"><h3>It times eyes off the road</h3>
+        <p>I built an app that watches the driver’s face. Blinks and quick glances are fine. It raises an alert when the eyes stay closed for 1.5 seconds, or when the head points away from the road for 3.</p>
+        <p class="fact">Eye model 98.8% right on 11 real drivers</p>
+        <a href="https://github.com/SamuelAlexander/dragonwing-driver-monitoring">Driver Monitoring, the guide</a></div>
+    </article>
+    <article class="build" style="--r: 1.3333">
+      <video muted loop playsinline controls preload="none" poster="media/xray.webp" src="media/xray.mp4" aria-label="A chest X-ray in front of a window. The lungs turn blue, the heart pink and the collarbones green, and names point at them"></video>
+      <div class="t"><h3>A chest X-ray that labels itself</h3>
+        <p>I built an app that colors in the lungs, heart, collarbones and ribs on a chest X-ray. The names stay on the film as it moves. It’s for learning anatomy, not for diagnosis.</p>
+        <p class="fact">Outlines a film in 0.57 seconds on the board</p>
+        <p class="soon">Guide coming soon</p></div>
     </article>
   </div>
   <div class="row">
@@ -209,7 +234,6 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
       <div class="t"><h3>It catches two people on the same ticket</h3>
         <p>I built an app that counts heads from a camera above the gate, while the gate counts tickets. When two people pass on the same ticket, the lane turns red.</p>
         <p class="fact">Caught 52 of 54 pairs in rendered test scenes</p>
-        <small>The clip is AI-generated and slowed down, with simulated tickets. The boxes, counts and alert come from the app.</small>
         <a href="https://github.com/SamuelAlexander/dragonwing-fare-gate">Fare Gate, the guide</a></div>
     </article>
     <article class="build" style="--r: 1.8927">
@@ -217,7 +241,6 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
       <div class="t"><h3>It spots the chip that came late</h3>
         <p>I built an app that reads the cards and chips on a play-money blackjack table. If somebody slips in a chip after betting closes, it rewinds to that moment.</p>
         <p class="fact">28 of 30 cheats caught in rendered rounds, with no false alert</p>
-        <small>The clip is AI-generated. The count and the alert come from the app.</small>
         <a href="https://github.com/SamuelAlexander/dragonwing-table-twin">Table Twin, the guide</a></div>
     </article>
   </div>
@@ -230,18 +253,6 @@ footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; bo
     <li><a href="https://github.com/SamuelAlexander/dragonwing-people-analytics"><b>People Analytics</b><span>Queues, waiting areas and doors on ten 1080p video files at once</span></a></li>
     <li><a href="https://github.com/SamuelAlexander/dragonwing-muse-glimmer-30b"><b>Muse Glimmer on a board</b><span>A 30B vision model that found the bent pins on my circuit board, offline</span></a></li>
   </ul>
-</section>
-
-<section class="how" id="how">
-  <div class="t"><h2>How I build</h2>
-    <p>I work with a team of AI agents. I pick the idea, decide how it looks and feels, and say no a lot. I print, wire and film the hardware myself.</p>
-    <p>The agents write code, draw parts and circuit boards, run tests and review each other’s work.</p>
-    <p>The results in my guides come from our own runs, and many guides also say where the build fails.</p>
-  </div>
-  <figure>
-    <img src="media/sort-by-sound.webp" width="800" height="820" loading="lazy" alt="Design render of Sort by Sound: a white stand with a yellow-framed hatch in front of a round bin split into sections. The section in front says Glass, with a green bottle in it">
-    <figcaption><b>Building now: Sort by Sound,</b> a recycling machine that listens to what you drop in and sorts it by the sound.<small>A design render. It isn’t built yet.</small></figcaption>
-  </figure>
 </section>
 
 <section class="hello" id="hello">
