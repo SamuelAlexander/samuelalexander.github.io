@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Alexander</title>
+<meta name="description" content="I build robots, cameras and gadgets with AI inside, and publish my projects as open-source guides.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1715" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://samuelalexander.github.io/">
+<meta property="og:title" content="Samuel Alexander">
+<meta property="og:description" content="I build robots, cameras and gadgets with AI inside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samuelalexander.github.io/">
+<meta property="og:image" content="https://samuelalexander.github.io/media/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/montserrat-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Montserrat; src: url(fonts/montserrat-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(fonts/montserrat-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(fonts/montserrat-ExtraBold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+:root { --ground: #F2F4EE; --text: #172825; --soft: #4A605A; --line: #C4CEC7; --accent: #A8521C; --edge: clamp(20px, 2.8vw, 48px); --gap: clamp(10px, 1vw, 16px); }
+@media (prefers-color-scheme: dark) { :root { --ground: #0D1715; --text: #F2F4EE; --soft: #ACBEB9; --line: #314A45; --accent: #EC8A46; } }
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--text); font: 500 17px/1.5 Montserrat, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img, video { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.3vw, 50px); line-height: 1.1; }
+h3 { font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--edge); top: 12px; z-index: 5; background: var(--ground); padding: 8px 12px; }
+
+header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--edge); }
+header p { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+header img { width: 22px; height: 22px; }
+nav { display: flex; gap: clamp(16px, 2vw, 32px); }
+nav a { padding: 10px 0; }
+
+/* The face floats on the page's own ground, so the clip has no visible edge */
+.hero { position: relative; height: calc(100svh - 168px); min-height: 520px; max-height: 1000px; }
+.face { position: absolute; inset: 56px 0 0; container-type: size; }
+.face img, .face video { position: absolute; top: 0; left: 50%; width: min(100cqw, 177.8cqh); height: auto; aspect-ratio: 16 / 9; translate: -50%; mask: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000), linear-gradient(#0000, #000 1%, #000 94%, #0000); mask-composite: intersect; }
+.face video { opacity: 0; }
+.face video.on { opacity: 1; }
+.hero .words { position: absolute; left: var(--edge); right: 480px; bottom: 24px; z-index: 1; }
+h1 { font-size: clamp(32px, min(2.95vw, 5vh), 56px); line-height: 1.1; max-width: 15em; }
+.hero .role { margin-top: 10px; font-size: 18px; }
+.hero .note { position: absolute; right: var(--edge); bottom: 24px; z-index: 1; max-width: 27em; font-size: 15px; line-height: 1.45; color: var(--soft); }
+
+main > section { padding: 0 var(--edge); }
+.row { display: flex; gap: clamp(20px, 2.2vw, 36px); margin-bottom: clamp(48px, 6vw, 88px); }
+.build { flex: var(--r) 1 0; min-width: 0; }
+.build video, .build img { aspect-ratio: var(--r); object-fit: cover; object-position: var(--at, 50% 50%); background: var(--line); }
+.build .t { padding-top: 16px; max-width: 34em; }
+.build p { margin-top: 6px; }
+p, small { text-wrap: pretty; }
+.build .fact { font-weight: 700; color: var(--accent); }
+.build small, figcaption small { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 1.45; }
+.build a { display: inline-block; margin-top: 10px; }
+
+.more ul { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--line); }
+.more li { border-bottom: 1px solid var(--line); }
+.more li a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2px var(--gap); padding: 14px 0; text-decoration: none; }
+.more li b { font-weight: 700; }
+.more li b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.more li a:hover b { text-decoration-thickness: 2px; }
+.more li span { color: var(--soft); }
+
+.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--gap); padding-top: clamp(72px, 9vw, 140px) !important; align-items: start; }
+.how .t { max-width: 24em; font-size: clamp(18px, 1.5vw, 21px); }
+.how p { margin-top: 16px; }
+figure img { background: var(--line); }
+figcaption { padding-top: 14px; max-width: 34em; }
+
+.hello { padding-top: clamp(80px, 10vw, 160px) !important; padding-bottom: clamp(56px, 7vw, 104px) !important; }
+.hello h2 { font-size: clamp(42px, 6.6vw, 104px); line-height: 1.02; letter-spacing: -.03em; }
+.hello > p { max-width: 32em; margin-top: 24px; font-size: clamp(18px, 1.6vw, 22px); }
+.hello .go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 32px; }
+.button { display: inline-block; background: var(--text); color: var(--ground); font-weight: 700; font-size: 19px; text-decoration: none; padding: 17px 28px; }
+.button:hover { background: var(--accent); }
+.go a:not(.button) { padding: 10px 0; }
+
+footer { padding: 20px var(--edge) 28px; color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); }
+#pause { position: fixed; right: 16px; bottom: 16px; z-index: 4; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #0D1715; color: #F2F4EE; cursor: pointer; display: grid; place-items: center; }
+#pause[hidden] { display: none; }
+#pause svg { width: 18px; height: 18px; fill: currentColor; }
+#pause .play, #pause[aria-pressed=true] .bars { display: none; }
+#pause[aria-pressed=true] .play { display: block; }
+@media (prefers-color-scheme: dark) { #pause { background: #F2F4EE; color: #0D1715; } }
+
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 0; max-height: none; padding: 60px 0 36px; }
+  .face { position: relative; inset: auto; aspect-ratio: 4 / 5; max-width: 620px; margin: 0 auto; }
+  .face img, .face video { width: 100%; aspect-ratio: 4 / 5; }
+  .hero .words, .hero .note { position: static; padding: 0 var(--edge); max-width: 660px; margin: 0 auto; }
+  .hero .note { margin-top: 16px; }
+  h1 { font-size: clamp(33px, 8.8vw, 52px); }
+  .row, .how { display: block; margin-bottom: 0; }
+  .build { margin-bottom: 52px; }
+  .build video, .build img { aspect-ratio: var(--phone, var(--r)); margin: 0 calc(var(--edge) * -1); width: calc(100% + var(--edge) * 2); max-width: none; }
+  .more li a { display: block; }
+  .more li span { display: block; }
+  .how figure { margin-top: 44px; }
+  nav a:not(:last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the builds</a>
+<header>
+  <p><img src="media/icon.svg" width="22" height="22" alt="">Samuel Alexander</p>
+  <nav aria-label="Page"><a href="#work">Builds</a><a href="#how">How I build</a><a href="#hello">Say hello</a></nav>
+</header>
+<main>
+<div class="hero">
+  <div class="face">
+    <picture>
+      <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="media/face-tall-dark.webp">
+      <source media="(max-width: 900px)" srcset="media/face-tall-light.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="media/face-dark.webp">
+      <img src="media/face-light.webp" width="1600" height="900" fetchpriority="high" alt="My face taken apart into six layers, side by side: the picture, me cut out of it, landmarks, a wireframe, a white face colored where I smile, and two eyeballs with lines that show where I look">
+    </picture>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source media="(max-width: 900px) and (prefers-color-scheme: dark)" src="media/face-tall-dark.mp4" type="video/mp4">
+      <source media="(max-width: 900px)" src="media/face-tall-light.mp4" type="video/mp4">
+      <source media="(prefers-color-scheme: dark)" src="media/face-dark.mp4" type="video/mp4">
+      <source src="media/face-light.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="words">
+    <h1>I build robots, cameras and gadgets with AI inside.</h1>
+    <p class="role">I’m an embedded and edge-AI engineer in Indonesia, open to new work. <a href="#hello">Say&nbsp;hello</a></p>
+  </div>
+  <div class="note">
+    <p>This is my face in six layers, from nine AI models that run together on a small Qualcomm board. I&nbsp;draw the 3D view from their results. <a href="https://github.com/SamuelAlexander/dragonwing-exploded-face">Exploded&nbsp;View</a></p>
+  </div>
+</div>
+
+<section id="work" aria-label="Builds">
+  <div class="row">
+    <article class="build" style="--r: 1.3333">
+      <video muted loop playsinline controls preload="none" poster="media/eye.webp" src="media/eye.mp4" aria-label="My eye up close, and next to it a dungeon game whose explorer walks where I look"></video>
+      <div class="t"><h3>A game I play with my eyes</h3>
+        <p>I put a camera board the size of a postage stamp on 3D-printed glasses. It finds my iris, so when I look to the side, the explorer walks that way.</p>
+        <p class="fact">A 56 KB model that runs on the camera board</p>
+        <a href="https://github.com/SamuelAlexander/edge-impulse-fomo-eye-tracker">Build the glasses</a></div>
+    </article>
+    <article class="build" style="--r: 1.7751">
+      <video muted loop playsinline controls preload="none" poster="media/phil.webp" src="media/phil.mp4" aria-label="An orange crab-shaped pot with a small cedar in it. I write Hi, can you wave, and it lifts its claw"></video>
+      <div class="t"><h3>A houseplant with its own AI agent</h3>
+        <p>I gave Phil, a potted cedar, a face, a claw and a voice. He waves when I ask, texts me when he is thirsty and sweats when it gets hot.</p>
+        <p class="fact">Ten moods, and firmware limits his AI can’t override</p>
+        <a href="https://github.com/SamuelAlexander/clawrophyll">Clawrophyll, the guide</a></div>
+    </article>
+  </div>
+  <div class="row">
+    <article class="build" style="--r: 1.5; --at: 62% 50%">
+      <video muted loop playsinline controls preload="none" poster="media/robot.webp" src="media/robot.mp4" aria-label="A small yellow and purple robot on a desk turns to follow my face. The screen behind it shows what its camera sees"></video>
+      <div class="t"><h3>A desk robot that follows my face</h3>
+        <p>I built a small robot that finds a face with its webcam and steers toward it. An Arduino runs the model and drives the wheels.</p>
+        <p class="fact">10 to 15 frames a second on the Arduino itself</p>
+        <a href="https://github.com/SamuelAlexander/face-following-robot-uno-q">Build the robot</a></div>
+    </article>
+    <article class="build" style="--r: 1.3333">
+      <img src="media/depth.webp" width="1200" height="900" loading="lazy" alt="Two hands hold a yellow-framed screen with a webcam on top. The screen shows the office in front of it, colored by distance">
+      <div class="t"><h3>A handheld that sees distance</h3>
+        <p>I put a depth model behind a plain webcam in a yellow case. It colors everything by how far away it is.</p>
+        <p class="fact">20 frames a second, from a power bank</p>
+        <a href="https://github.com/SamuelAlexander/ventuno-q-depth-multitool">Build the handheld</a></div>
+    </article>
+    <article class="build" style="--r: 1.1">
+      <img src="media/bat.webp" width="1200" height="1091" loading="lazy" alt="A hand holds a table tennis bat with a 3D-printed handle. A small screen in the handle shows the stroke count">
+      <div class="t"><h3>A bat that counts my strokes</h3>
+        <p>I put an Arduino in the 3D-printed handle of a table tennis bat. It knows a drive from a smash and counts them on a small screen.</p>
+        <p class="fact">Tells five stroke types apart</p>
+        <a href="https://github.com/SamuelAlexander/smart-table-tennis-bat-with-edge-impulse">Build the bat</a></div>
+    </article>
+  </div>
+  <div class="row">
+    <article class="build" style="--r: 1.7751">
+      <video muted loop playsinline controls preload="none" poster="media/tap.webp" src="media/tap.mp4" aria-label="An orange glove brings the cover of a gearbox while a gear still lies in the tray. A see-through copy of the gear settles on the empty pin"></video>
+      <div class="t"><h3>It shows you the part you forgot</h3>
+        <p>I built an app that learns an assembly step when you film it once. If the next person skips the part, a see-through copy rises from the tray and settles where it belongs.</p>
+        <p class="fact">Learns the step from a 5 second clip</p>
+        <small>The workbench video is AI-generated. The app draws the see-through gear and decides when to show it.</small>
+        <a href="https://github.com/SamuelAlexander/dragonwing-tap-the-gap">Tap the Gap, the guide</a></div>
+    </article>
+    <article class="build" style="--r: 1.7751">
+      <video muted loop playsinline controls preload="none" poster="media/forklift.webp" src="media/forklift.mp4" aria-label="From the driver’s seat of a forklift only racks are visible. A red figure shows through the rack, then the view lifts to show the worker and a red floor"></video>
+      <div class="t"><h3>It sees the worker behind the rack</h3>
+        <p>I built an app that joins four warehouse camera views into a live 3D floor. The floor turns red before a forklift and a worker meet, while the rack still hides them from each other.</p>
+        <p class="fact">2.5 seconds of warning at this corner</p>
+        <small>I drew this corner in 3D and simulated the detections. The tracking, prediction and warning come from the app. The guide also tests the detector on footage of a real warehouse.</small>
+        <a href="https://github.com/SamuelAlexander/dragonwing-near-miss-twin">Near-Miss Twin, the guide</a></div>
+    </article>
+  </div>
+  <div class="row">
+    <article class="build" style="--r: 1.3333">
+      <video muted loop playsinline controls preload="none" poster="media/gate.webp" src="media/gate.mp4" aria-label="People walk through station gates, seen from above. Two pass on the same ticket and the lane turns red"></video>
+      <div class="t"><h3>It catches two people on the same ticket</h3>
+        <p>I built an app that counts heads from a camera above the gate, while the gate counts tickets. When two people pass on the same ticket, the lane turns red.</p>
+        <p class="fact">Caught 52 of 54 pairs in rendered test scenes</p>
+        <small>The clip is AI-generated and slowed down, with simulated tickets. The boxes, counts and alert come from the app.</small>
+        <a href="https://github.com/SamuelAlexander/dragonwing-fare-gate">Fare Gate, the guide</a></div>
+    </article>
+    <article class="build" style="--r: 1.8927">
+      <video muted loop playsinline controls preload="none" poster="media/table.webp" src="media/table.mp4" aria-label="A hand passes over a bet. Two red chips become three, and the app shows before and after"></video>
+      <div class="t"><h3>It spots the chip that came late</h3>
+        <p>I built an app that reads the cards and chips on a play-money blackjack table. If somebody slips in a chip after betting closes, it rewinds to that moment.</p>
+        <p class="fact">28 of 30 cheats caught in rendered rounds, with no false alert</p>
+        <small>The clip is AI-generated. The count and the alert come from the app.</small>
+        <a href="https://github.com/SamuelAlexander/dragonwing-table-twin">Table Twin, the guide</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="more">
+  <h2>More builds</h2>
+  <ul>
+    <li><a href="https://github.com/SamuelAlexander/dragonwing-vjepa-world-model"><b>V-JEPA, made visible</b><span>Shows where a world model’s guess about the next moment goes wrong</span></a></li>
+    <li><a href="https://github.com/SamuelAlexander/dragonwing-people-analytics"><b>People Analytics</b><span>Queues, waiting areas and doors on ten 1080p video files at once</span></a></li>
+    <li><a href="https://github.com/SamuelAlexander/dragonwing-muse-glimmer-30b"><b>Muse Glimmer on a board</b><span>A 30B vision model that found the bent pins on my circuit board, offline</span></a></li>
+  </ul>
+</section>
+
+<section class="how" id="how">
+  <div class="t"><h2>How I build</h2>
+    <p>I work with a team of AI agents. I pick the idea, decide how it looks and feels, and say no a lot. I print, wire and film the hardware myself.</p>
+    <p>The agents write code, draw parts and circuit boards, run tests and review each other’s work.</p>
+    <p>The results in my guides come from our own runs, and many guides also say where the build fails.</p>
+  </div>
+  <figure>
+    <img src="media/sort-by-sound.webp" width="800" height="820" loading="lazy" alt="Design render of Sort by Sound: a white stand with a yellow-framed hatch in front of a round bin split into sections. The section in front says Glass, with a green bottle in it">
+    <figcaption><b>Building now: Sort by Sound,</b> a recycling machine that listens to what you drop in and sorts it by the sound.<small>A design render. It isn’t built yet.</small></figcaption>
+  </figure>
+</section>
+
+<section class="hello" id="hello">
+  <h2>Say hello.</h2>
+  <p>I’m open to working with teams that build ambitious things, full time or on a project. Write to me if you have hardware that needs a better demo, a model that should run on a small board, or a question about any of these builds.</p>
+  <p>I publish my projects as open-source guides, so you can check how I work before you write.</p>
+  <div class="go"><a class="button" href="https://www.linkedin.com/in/samuel-alexander-samytronix/">Message me on LinkedIn</a><a href="https://github.com/SamuelAlexander">GitHub</a><a href="https://www.hackster.io/s4muela">Hackster</a></div>
+</section>
+</main>
+<footer>These are demos, not certified products.</footer>
+<button id="pause" type="button" hidden aria-pressed="false" aria-label="Pause all clips"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="bars" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="play" d="M4 1.5v15L16 9z"/></svg></button>
+<script>
+(() => {
+  // Without this script every clip keeps its still picture and the browser's own controls.
+  const clips = [...document.querySelectorAll('video')], face = clips[0], button = document.getElementById('pause'), seen = new Set();
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sync = () => {
+    for (const v of clips) if (!paused && seen.has(v) && !document.hidden) v.play().catch(() => {}); else v.pause();
+    button.setAttribute('aria-pressed', paused); button.setAttribute('aria-label', paused ? 'Play all clips' : 'Pause all clips');
+  };
+  clips.forEach((v) => { v.controls = false; v.muted = true; });
+  face.addEventListener('playing', () => face.classList.add('on'));
+  const eye = new IntersectionObserver((list) => { for (const e of list) seen[e.isIntersecting ? 'add' : 'delete'](e.target); sync(); }, { threshold: .2 });
+  clips.forEach((v) => eye.observe(v));
+  for (const q of ['(prefers-color-scheme: dark)', '(max-width: 900px)']) matchMedia(q).addEventListener('change', () => { face.classList.remove('on'); face.load(); sync(); });
+  document.addEventListener('visibilitychange', sync);
+  button.hidden = false; button.onclick = () => { paused = !paused; sync(); };
+})();
+</script>
+</body>
+</html>
